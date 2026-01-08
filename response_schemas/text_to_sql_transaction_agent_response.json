@@ -1,0 +1,99 @@
+{
+  "agent_name": "Text-to-SQL Transaction Agent",
+  "agent_id": "695ff1585dbd567753c07af5",
+  "agent_purpose": "parser",
+  "description": "Converts dispute details into SQL queries and retrieves transaction records, merchant data, chargeback history, and account status",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "sql_query": "string",
+      "transaction_data": {
+        "transaction_id": "string",
+        "amount": "number",
+        "merchant_name": "string",
+        "transaction_date": "string",
+        "status": "string"
+      },
+      "chargeback_history": [
+        {
+          "chargeback_id": "string",
+          "reason": "string",
+          "status": "string"
+        }
+      ],
+      "account_status": {
+        "account_id": "string",
+        "status": "string",
+        "credit_limit": "number",
+        "available_credit": "number"
+      }
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "sql_query": "SELECT t.transaction_id, t.amount, m.merchant_name, t.date AS transaction_date, t.status, a.account_id, a.account_status AS status, a.credit_limit, a.available_credit FROM transactions t JOIN merchants m ON t.merchant_id = m.merchant_id JOIN accounts a ON t.account_id = a.account_id WHERE t.transaction_id = '<sample_transaction_id>'; SELECT c.chargeback_id, c.reason, c.status FROM chargebacks c WHERE c.transaction_id = '<sample_transaction_id>';",
+      "transaction_data": {
+        "transaction_id": "<sample_transaction_id>",
+        "amount": 0,
+        "merchant_name": "<sample_merchant>",
+        "transaction_date": "<sample_date>",
+        "status": "<sample_status>"
+      },
+      "chargeback_history": [
+        {
+          "chargeback_id": "<sample_chargeback_id>",
+          "reason": "<sample_reason>",
+          "status": "<sample_chargeback_status>"
+        }
+      ],
+      "account_status": {
+        "account_id": "<sample_account_id>",
+        "status": "<sample_account_status>",
+        "credit_limit": 0,
+        "available_credit": 0
+      }
+    },
+    "metadata": {
+      "agent_name": "Text-to-SQL Transaction Agent",
+      "timestamp": "2024-06-13T15:53:00Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-08T18:03:14.223206",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "sql_query": "SELECT t.transaction_id, t.amount, m.merchant_name, t.date AS transaction_date, t.status, a.account_id, a.account_status AS status, a.credit_limit, a.available_credit FROM transactions t JOIN merchants m ON t.merchant_id = m.merchant_id JOIN accounts a ON t.account_id = a.account_id WHERE t.transaction_id = '<sample_transaction_id>'; SELECT c.chargeback_id, c.reason, c.status FROM chargebacks c WHERE c.transaction_id = '<sample_transaction_id>';",
+      "transaction_data": {
+        "transaction_id": "<sample_transaction_id>",
+        "amount": 0,
+        "merchant_name": "<sample_merchant>",
+        "transaction_date": "<sample_date>",
+        "status": "<sample_status>"
+      },
+      "chargeback_history": [
+        {
+          "chargeback_id": "<sample_chargeback_id>",
+          "reason": "<sample_reason>",
+          "status": "<sample_chargeback_status>"
+        }
+      ],
+      "account_status": {
+        "account_id": "<sample_account_id>",
+        "status": "<sample_account_status>",
+        "credit_limit": 0,
+        "available_credit": 0
+      }
+    },
+    "metadata": {
+      "agent_name": "Text-to-SQL Transaction Agent",
+      "timestamp": "2024-06-13T15:53:00Z"
+    }
+  }
+}
